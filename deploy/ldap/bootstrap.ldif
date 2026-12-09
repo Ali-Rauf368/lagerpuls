@@ -1,0 +1,55 @@
+# Demo directory (same shape as an Active Directory OU layout). Password for all demo users: Lagerpuls#2026
+dn: ou=people,dc=lagerpuls,dc=local
+objectClass: organizationalUnit
+ou: people
+
+dn: ou=groups,dc=lagerpuls,dc=local
+objectClass: organizationalUnit
+ou: groups
+
+dn: uid=lena.schmidt,ou=people,dc=lagerpuls,dc=local
+objectClass: inetOrgPerson
+uid: lena.schmidt
+cn: Lena Schmidt
+sn: Schmidt
+displayName: Lena Schmidt
+mail: lena.schmidt@lagerpuls.local
+userPassword: Lagerpuls#2026
+
+dn: uid=jonas.weber,ou=people,dc=lagerpuls,dc=local
+objectClass: inetOrgPerson
+uid: jonas.weber
+cn: Jonas Weber
+sn: Weber
+displayName: Jonas Weber
+mail: jonas.weber@lagerpuls.local
+userPassword: Lagerpuls#2026
+
+dn: uid=mehmet.yilmaz,ou=people,dc=lagerpuls,dc=local
+objectClass: inetOrgPerson
+uid: mehmet.yilmaz
+cn: Mehmet Yilmaz
+sn: Yilmaz
+displayName: Mehmet Yilmaz
+mail: mehmet.yilmaz@lagerpuls.local
+userPassword: Lagerpuls#2026
+
+dn: cn=wh-admins,ou=groups,dc=lagerpuls,dc=local
+objectClass: groupOfNames
+cn: wh-admins
+member: uid=lena.schmidt,ou=people,dc=lagerpuls,dc=local
+
+dn: cn=wh-managers,ou=groups,dc=lagerpuls,dc=local
+objectClass: groupOfNames
+cn: wh-managers
+member: uid=jonas.weber,ou=people,dc=lagerpuls,dc=local
+
+dn: cn=wh-operators,ou=groups,dc=lagerpuls,dc=local
+objectClass: groupOfNames
+cn: wh-operators
+member: uid=mehmet.yilmaz,ou=people,dc=lagerpuls,dc=local
+
+dn: cn=wh-viewers,ou=groups,dc=lagerpuls,dc=local
+objectClass: groupOfNames
+cn: wh-viewers
+member: uid=jonas.weber,ou=people,dc=lagerpuls,dc=local

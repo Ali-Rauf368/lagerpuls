@@ -1,0 +1,10 @@
+{
+  "externalId": "ASN-RHEIN-20261209-01",
+  "source": "sftp://edi.rhein-autoteile.example/outbound/asn-rhein-20261209.csv",
+  "warehouse": "KOE",
+  "lines": [
+    { "sku": "OIL-FLT-T01", "quantity": 120 },
+    { "barcode": "4006633012376", "quantity": 40, "lot": "L-1209" },
+    { "sku": "HYB-COOL-1L", "quantity": 48, "lot": "HC-2612", "expiryDate": "2028-12-31" }
+  ]
+}

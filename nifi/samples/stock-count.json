@@ -1,0 +1,9 @@
+{
+  "externalId": "CNT-KOE-P03-20261209",
+  "source": "zebra-handheld-07",
+  "warehouse": "KOE",
+  "counts": [
+    { "sku": "SPK-PLG-IR", "location": "P-03", "counted": 218 },
+    { "sku": "WPR-BLD-650", "location": "P-03", "counted": 110 }
+  ]
+}

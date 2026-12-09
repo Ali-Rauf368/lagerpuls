@@ -1,0 +1,8 @@
+{
+  "externalId": "MQTT-KOE-K01-1733760000",
+  "source": "mqtt://broker/warehouse/koe/k01",
+  "readings": [
+    { "sensorId": "KOE-K01-T1", "warehouse": "KOE", "location": "K-01", "metric": "temperature", "value": 6.8 },
+    { "sensorId": "KOE-K01-H1", "warehouse": "KOE", "location": "K-01", "metric": "humidity", "value": 51.2 }
+  ]
+}

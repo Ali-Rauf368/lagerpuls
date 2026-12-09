@@ -1,0 +1,4 @@
+asn_id;supplier;warehouse;po_number;sku;barcode;quantity;lot;expiry_date
+ASN-RHEIN-20261209-01;Rhein Autoteile GmbH;KOE;;OIL-FLT-T01;;120;;
+ASN-RHEIN-20261209-01;Rhein Autoteile GmbH;KOE;;;4006633012376;40;L-1209;
+ASN-RHEIN-20261209-01;Rhein Autoteile GmbH;KOE;;HYB-COOL-1L;;48;HC-2612;2028-12-31

@@ -1,0 +1,64 @@
+# Full stack: app + PostgreSQL + MongoDB + OpenLDAP + Apache NiFi
+#   cp .env.example .env   (set real secrets)
+#   docker compose up -d --build
+#   docker compose exec app node server/dist/db/seed.js   (optional demo data)
+# App: http://localhost:4100   NiFi: https://localhost:8443/nifi
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports: ["4100:4100"]
+    environment:
+      DATABASE_URL: postgres://lagerpuls:${POSTGRES_PASSWORD}@postgres:5432/lagerpuls
+      MONGO_URL: mongodb://mongo:27017
+      JWT_SECRET: ${JWT_SECRET}
+      NIFI_API_KEY: ${NIFI_API_KEY}
+      CORS_ORIGIN: http://localhost:4100
+      LDAP_URL: ldap://ldap:389
+      LDAP_BIND_DN: cn=admin,dc=lagerpuls,dc=local
+      LDAP_BIND_PASSWORD: ${LDAP_ADMIN_PASSWORD}
+      LDAP_BASE_DN: dc=lagerpuls,dc=local
+      LDAP_USER_FILTER: (uid={{username}})
+      LDAP_GROUP_ROLES: cn=wh-admins,ou=groups,dc=lagerpuls,dc=local=admin;cn=wh-managers,ou=groups,dc=lagerpuls,dc=local=manager;cn=wh-operators,ou=groups,dc=lagerpuls,dc=local=operator;cn=wh-viewers,ou=groups,dc=lagerpuls,dc=local=viewer
+    depends_on:
+      postgres: { condition: service_healthy }
+      mongo: { condition: service_healthy }
+      ldap: { condition: service_started }
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment: { POSTGRES_DB: lagerpuls, POSTGRES_USER: lagerpuls, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}" }
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U lagerpuls"], interval: 5s, retries: 10 }
+
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes: [mongodata:/data/db]
+    healthcheck: { test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"], interval: 5s, retries: 10 }
+
+  # Stand-in for the company's Active Directory. Seeded from deploy/ldap/bootstrap.ldif.
+  ldap:
+    image: osixia/openldap:1.5.0
+    restart: unless-stopped
+    command: --copy-service
+    environment: { LDAP_ORGANISATION: Lagerpuls, LDAP_DOMAIN: lagerpuls.local, LDAP_ADMIN_PASSWORD: "${LDAP_ADMIN_PASSWORD}" }
+    volumes: [./deploy/ldap/bootstrap.ldif:/container/service/slapd/assets/config/bootstrap/ldif/custom/50-lagerpuls.ldif:ro]
+
+  nifi:
+    image: apache/nifi:2.4.0
+    restart: unless-stopped
+    ports: ["8443:8443"]
+    environment:
+      SINGLE_USER_CREDENTIALS_USERNAME: admin
+      SINGLE_USER_CREDENTIALS_PASSWORD: ${NIFI_ADMIN_PASSWORD}
+      NIFI_WEB_PROXY_HOST: localhost:8443
+      LAGERPULS_URL: http://app:4100
+      LAGERPULS_API_KEY: ${NIFI_API_KEY}
+    volumes:
+      - ./nifi/samples:/opt/nifi/inbox-samples:ro
+      - nifi-inbox:/opt/nifi/inbox
+    profiles: [nifi]   # heavy (~2 GB RAM): start with `docker compose --profile nifi up -d`
+
+volumes: { pgdata: {}, mongodata: {}, nifi-inbox: {} }
